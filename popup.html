@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClearPage Summarizer</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <div>
+          <h1>ClearPage</h1>
+          <p class="subtitle">A clearer read, in seconds.</p>
+        </div>
+      </header>
+
+      <section class="actions" aria-label="Summarize content">
+        <button id="scan-page" class="button button-primary" type="button">Scan entire page</button>
+        <button id="scan-selection" class="button button-secondary" type="button" disabled>
+          Summarize selection
+        </button>
+        <p id="selection-hint" class="hint">Select text on the page to enable this option.</p>
+      </section>
+
+      <section id="result-section" class="result-section" aria-live="polite" hidden>
+        <div class="result-heading">
+          <h2 id="result-title">Summary</h2>
+          <button id="copy-summary" class="copy-button" type="button" hidden>Copy</button>
+        </div>
+        <p id="result-source" class="result-source"></p>
+        <div id="result" class="result"></div>
+      </section>
+
+      <details class="settings" id="settings">
+        <summary>AI provider settings</summary>
+        <label for="provider">Provider</label>
+        <select id="provider">
+          <option value="openrouter">OpenRouter</option>
+          <option value="groq">Groq</option>
+        </select>
+        <label for="api-key">API key</label>
+        <input id="api-key" type="password" autocomplete="off" placeholder="Enter your provider API key">
+        <label for="model">Model</label>
+        <input id="model" type="text" value="openai/gpt-4o-mini" spellcheck="false">
+        <button id="save-settings" class="button button-secondary save-button" type="button">
+          Save settings
+        </button>
+        <p class="privacy-note">Your key is stored in this browser only. Page text is sent to the selected provider when you request a summary.</p>
+      </details>
+
+      <p id="status" class="status" role="status"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

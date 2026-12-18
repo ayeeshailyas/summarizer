@@ -1,0 +1,304 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #18251f;
+  background: #f7f8f6;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  min-height: 260px;
+  margin: 0;
+  background: #f7f8f6;
+}
+
+main {
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  background: #247451;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: 3px;
+  color: #65736b;
+  font-size: 12px;
+}
+
+.actions {
+  display: grid;
+  gap: 9px;
+}
+
+.button {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.button-primary {
+  color: #fff;
+  background: #247451;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #1b6142;
+}
+
+.button-secondary {
+  border-color: #dce3dd;
+  color: #27382f;
+  background: #fff;
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: #f0f4f0;
+}
+
+.hint,
+.privacy-note {
+  color: #718078;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.hint {
+  margin-top: -3px;
+}
+
+.result-section {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid #e1e7e2;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+h2 {
+  font-size: 14px;
+}
+
+.copy-button {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  color: #247451;
+  background: #edf5ef;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.result-source {
+  margin-top: 5px;
+  overflow: hidden;
+  color: #78847d;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result {
+  max-height: 330px;
+  margin-top: 12px;
+  overflow: auto;
+  color: #36453c;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.result h3 {
+  margin: 15px 0 6px;
+  color: #203d2d;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.result h3:first-child {
+  margin-top: 0;
+}
+
+.result h4 {
+  margin: 12px 0 5px;
+  color: #365341;
+  font-size: 12px;
+}
+
+.result p {
+  margin: 0 0 8px;
+}
+
+.result ul,
+.result ol {
+  display: grid;
+  gap: 5px;
+  margin: 5px 0 11px;
+  padding-left: 19px;
+}
+
+.result li {
+  padding-left: 2px;
+}
+
+.result li::marker {
+  color: #37815c;
+}
+
+.result strong {
+  color: #263d30;
+  font-weight: 700;
+}
+
+.result code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #f0f3f0;
+  font-size: 11px;
+}
+
+.summary-facts {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 12px;
+}
+
+.summary-fact {
+  display: grid;
+  grid-template-columns: minmax(88px, 0.8fr) minmax(0, 1.6fr);
+  gap: 8px;
+  padding: 8px 9px;
+  border: 1px solid #e8ede8;
+  border-radius: 8px;
+  background: #fbfcfb;
+}
+
+.summary-fact dt {
+  color: #65756a;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.summary-fact dd {
+  margin: 0;
+  color: #34443a;
+  font-size: 11px;
+}
+
+.settings {
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid #e3e8e4;
+}
+
+.settings summary {
+  color: #405047;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.settings label {
+  display: block;
+  margin: 13px 0 5px;
+  color: #526158;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.settings input,
+.settings select {
+  width: 100%;
+  height: 35px;
+  padding: 7px 9px;
+  border: 1px solid #dce3dd;
+  border-radius: 7px;
+  color: #26362d;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.settings input:focus {
+  border-color: #64a183;
+  outline: 2px solid #dcefe4;
+}
+
+.settings select:focus {
+  border-color: #64a183;
+  outline: 2px solid #dcefe4;
+}
+
+.save-button {
+  min-height: 35px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.privacy-note {
+  margin-top: 9px;
+}
+
+.status {
+  min-height: 16px;
+  margin-top: 10px;
+  color: #65736b;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.status.error {
+  color: #a23333;
+}

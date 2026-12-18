@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "ClearPage Summarizer",
+  "version": "1.0.0",
+  "description": "Summarize a web page or selected text with OpenRouter or Groq.",
+  "action": {
+    "default_title": "ClearPage Summarizer",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://openrouter.ai/api/v1/*",
+    "https://api.groq.com/openai/v1/*"
+  ]
+}
