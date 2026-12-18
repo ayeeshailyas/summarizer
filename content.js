@@ -1,11 +1,6 @@
 if (!globalThis.clearPageContentScriptReady) {
   globalThis.clearPageContentScriptReady = true;
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-    if (message.type === "GET_SELECTION") {
-      sendResponse({ selection: window.getSelection()?.toString().trim() || "" });
-      return;
-    }
-
     if (message.type === "GET_PAGE") {
       const body = document.body?.innerText?.trim();
       if (!body) {

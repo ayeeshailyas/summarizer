@@ -10,8 +10,6 @@ const API_ENDPOINTS = {
 };
 
 const pageButton = document.getElementById("scan-page");
-const selectionButton = document.getElementById("scan-selection");
-const selectionHint = document.getElementById("selection-hint");
 const providerInput = document.getElementById("provider");
 const apiKeyInput = document.getElementById("api-key");
 const modelInput = document.getElementById("model");
@@ -22,14 +20,11 @@ const resultElement = document.getElementById("result");
 const copyButton = document.getElementById("copy-summary");
 const statusElement = document.getElementById("status");
 
-let activeTabId;
-let selectedText = "";
 let latestSummary = "";
 let suggestedModel = DEFAULT_MODELS.openrouter;
 
 document.addEventListener("DOMContentLoaded", initialize);
 pageButton.addEventListener("click", summarizePage);
-selectionButton.addEventListener("click", summarizeSelection);
 document.getElementById("save-settings").addEventListener("click", saveSettings);
 copyButton.addEventListener("click", copySummary);
 providerInput.addEventListener("change", updateProviderFields);
@@ -47,24 +42,6 @@ async function initialize() {
     await chrome.storage.local.set({ model: savedModel });
   }
   updateProviderFields(false);
-
-  try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab?.id) {
-      throw new Error("Could not find the active tab.");
-    }
-    activeTabId = tab.id;
-    await chrome.scripting.executeScript({ target: { tabId: activeTabId }, files: ["content.js"] });
-    const response = await chrome.tabs.sendMessage(activeTabId, { type: "GET_SELECTION" });
-    selectedText = response?.selection || "";
-    selectionButton.disabled = selectedText.length === 0;
-    selectionHint.textContent = selectedText
-      ? `${selectedText.length.toLocaleString()} characters selected.`
-      : "Select text on the page to enable this option.";
-  } catch (error) {
-    selectionHint.textContent = "This page does not allow extension access.";
-    setStatus(error.message, true);
-  }
 }
 
 async function saveSettings() {
@@ -86,25 +63,22 @@ async function saveSettings() {
 
 async function summarizePage() {
   try {
-    const response = await chrome.tabs.sendMessage(activeTabId, { type: "GET_PAGE" });
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab?.id) {
+      throw new Error("Could not find the active tab.");
+    }
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
+    const response = await chrome.tabs.sendMessage(tab.id, { type: "GET_PAGE" });
     if (response?.error) {
       throw new Error(response.error);
     }
-    await summarizeText(response.text, `Page summary`, `${response.title} · ${response.url}`);
+    await summarizeText(response.text, `${response.title} · ${response.url}`);
   } catch (error) {
     setStatus(error.message || "Could not read the page.", true);
   }
 }
 
-async function summarizeSelection() {
-  if (!selectedText) {
-    setStatus("Select some text on the page, then reopen the extension.", true);
-    return;
-  }
-  await summarizeText(selectedText, "Selection summary", "Text selected on this page");
-}
-
-async function summarizeText(text, heading, source) {
+async function summarizeText(text, source) {
   const settings = await chrome.storage.local.get(["provider", "apiKey", "model"]);
   const provider = settings.provider || providerInput.value;
   const apiKey = settings.apiKey || apiKeyInput.value.trim();
@@ -118,7 +92,7 @@ async function summarizeText(text, heading, source) {
   setBusy(true);
   resultSection.hidden = false;
   copyButton.hidden = true;
-  resultTitle.textContent = heading;
+  resultTitle.textContent = "Page summary";
   resultSource.textContent = source;
   resultElement.textContent = "";
 
@@ -345,7 +319,6 @@ async function copySummary() {
 
 function setBusy(isBusy) {
   pageButton.disabled = isBusy;
-  selectionButton.disabled = isBusy || selectedText.length === 0;
 }
 
 function setStatus(message, isError = false) {
