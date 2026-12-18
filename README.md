@@ -1,4 +1,4 @@
-# ClearPage Summarizer
+# AI Summarizer
 
 A Chrome and Microsoft Edge extension that summarizes the readable text of the current page. It supports the OpenRouter and Groq chat completions APIs.
 
@@ -15,23 +15,3 @@ The default models are `openai/gpt-4o-mini` for OpenRouter and `openai/gpt-oss-2
 
 Some browser-internal pages, extension stores, and other restricted pages do not allow extensions to read their content.
 
-## Package locally
-
-On Windows PowerShell, run:
-
-```powershell
-.\scripts\package.ps1
-```
-
-The installable extension archive is written to `dist\clearpage-summarizer.zip`. In Chrome or Edge, extract the archive and use **Load unpacked** to select the extracted folder.
-
-## Publish a GitHub release
-
-Push this project to a GitHub repository, then create and push a version tag:
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-The GitHub Actions workflow packages the extension and attaches `clearpage-summarizer.zip` to a GitHub release for that tag. Update the version in `manifest.json` before tagging a later release.
